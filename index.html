@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نيو فاشون · NEW FASHION</title>
+<meta name="description" content="كل حسابات صالون نيو فاشون في مكان واحد: اتصال، واتساب، تيك توك، إنستجرام، والعنوان.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نيو فاشون · NEW FASHION">
+<meta property="og:description" content="كل حسابات صالون نيو فاشون في مكان واحد.">
+<meta property="og:image" content="logo.jpg">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#000;
+    --card:#0f0f0f;
+    --line:#242424;
+    --ink:#f4f4f4;
+    --muted:#9a9a9a;
+    --accent:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    padding:28px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  main{width:100%;max-width:420px;text-align:center}
+
+  .logo{
+    width:168px;height:168px;border-radius:22px;
+    display:block;margin:8px auto 18px;
+    border:1px solid var(--line);
+    background:#000;
+    object-fit:cover;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:26px;letter-spacing:.16em;font-weight:400;
+    margin:0 0 6px;
+  }
+  .ar{font-size:19px;font-weight:600;margin:0 0 6px}
+  .tag{color:var(--muted);font-size:14px;margin:0 0 26px;line-height:1.6}
+
+  .actions{display:flex;flex-direction:column;gap:12px;margin:0 0 22px}
+  a.btn{
+    display:flex;align-items:center;gap:12px;
+    min-height:58px;padding:0 18px;
+    border-radius:16px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);
+    text-decoration:none;font-size:16px;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  a.btn:hover{background:#181818;border-color:#333}
+  a.btn:active{background:#202020}
+  a.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  a.btn svg{width:22px;height:22px;flex:0 0 22px}
+  .btn .txt{display:flex;flex-direction:column;text-align:right;line-height:1.25}
+  .btn .sub{color:var(--muted);font-size:12.5px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+
+  a.primary{background:var(--accent);color:#000;border-color:#fff;font-weight:700}
+  a.primary:hover{background:#e9e9e9}
+  a.primary .sub{color:#4a4a4a}
+  a.primary svg{color:#000}
+
+  .wa svg{color:#25d366}
+  .tt svg{color:#fff}
+  .ig svg{color:#e1306c}
+
+  .addr{
+    display:block;color:var(--muted);font-size:13.5px;line-height:1.7;
+    text-decoration:none;border-top:1px solid var(--line);
+    padding-top:18px;margin-top:6px;
+  }
+  .addr:hover{color:#d8d8d8}
+  .addr strong{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+  footer{color:#5a5a5a;font-size:11.5px;margin-top:18px;letter-spacing:.02em}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" id="logo" src="logo.jpg" alt="شعار نيو فاشون" width="168" height="168">
+  <h1 id="nameEn">NEW FASHION</h1>
+  <p class="ar" id="nameAr"></p>
+  <p class="tag" id="tagline"></p>
+
+  <nav class="actions" id="actions" aria-label="حسابات الصالون"></nav>
+
+  <a class="addr" id="addr" href="#" rel="noopener">
+    <strong>العنوان</strong>
+    <span id="addrText"></span>
+  </a>
+
+  <footer>© <span id="year"></span> <span id="footName"></span></footer>
+</main>
+
+<script>
+/* ===== CLIENT DATA — edit only this block for a new client ===== */
+window.CLIENT = {
+  nameAr: "نيو فاشون",
+  nameEn: "NEW FASHION",
+  tagline: "صالون نيو فاشون",
+  logo: "logo.jpg",
+
+  // Phones in local form; the first one is the main button.
+  phones: ["01208827728", "01060130610"],
+  whatsapp: "201208827728", // international form, no + and no spaces
+
+  address: "٩٤ مشروع السويسري أ، الحي العاشر، مدينة نصر، القاهرة",
+  mapsQuery: "نيو فاشون مشروع السويسري الحي العاشر مدينة نصر القاهرة",
+
+  links: [
+    {
+      type: "tiktok",
+      label: "تيك توك",
+      handle: "@newfashion612",
+      url: "https://www.tiktok.com/@newfashion612"
+    },
+    {
+      type: "instagram",
+      label: "إنستجرام",
+      handle: "nnewfashion_1990",
+      url: "https://www.instagram.com/nnewfashion_1990/"
+    }
+    /* facebook: not listed yet — add it here once the salon's page
+       link is confirmed, e.g.
+    ,{
+      type: "facebook",
+      label: "فيسبوك",
+      handle: "New Fashion",
+      url: "https://www.facebook.com/..."
+    }
+    */
+  ]
+};
+</script>
+<script>
+(function(){
+  var C = window.CLIENT || {};
+  var $ = function(id){ return document.getElementById(id); };
+
+  var ICONS = {
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.4-.5.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.6 11 11 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.6 3.6 0 0 0 1.6.1 2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3v13.1a2.6 2.6 0 1 1-2.2-2.6V9.4a5.6 5.6 0 1 0 5.2 5.6V8.9a6.7 6.7 0 0 0 3.4 1V7a3.9 3.9 0 0 1-3.4-3.8V2z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h3l1-3h-4V9.8c0-.5.3-.8.8-.8z"/></svg>',
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>'
+  };
+
+  function el(html){ var t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
+
+  function btn(href, cls, icon, title, sub){
+    var a = document.createElement('a');
+    a.className = 'btn ' + cls;
+    a.href = href;
+    if (href.indexOf('http') === 0) { a.target='_blank'; a.rel='noopener'; }
+    a.innerHTML = ICONS[icon] +
+      '<span class="txt"><span>' + title + '</span>' +
+      (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span>';
+    return a;
+  }
+
+  if (C.nameEn) $('nameEn').textContent = C.nameEn;
+  if (C.nameAr) $('nameAr').textContent = C.nameAr;
+  if (C.tagline) $('tagline').textContent = C.tagline;
+  if (C.logo) $('logo').src = C.logo;
+  $('footName').textContent = C.nameEn || '';
+  $('year').textContent = new Date().getFullYear();
+
+  var box = $('actions');
+  var phones = C.phones || [];
+
+  if (phones.length) {
+    box.appendChild(btn('tel:' + phones[0], 'primary', 'phone', 'اتصال', phones[0]));
+  }
+  if (C.whatsapp) {
+    box.appendChild(btn('https://wa.me/' + C.whatsapp, 'wa', 'whatsapp', 'واتساب', '+' + C.whatsapp));
+  }
+  (C.links || []).forEach(function(l){
+    box.appendChild(btn(l.url, l.type, l.type, l.label, l.handle || ''));
+  });
+  if (phones[1]) {
+    box.appendChild(btn('tel:' + phones[1], '', 'phone', 'اتصال', phones[1]));
+  }
+
+  if (C.address) {
+    $('addrText').textContent = C.address;
+    if (C.mapsQuery) {
+      $('addr').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.mapsQuery);
+      $('addr').target = '_blank';
+      $('addr').rel = 'noopener';
+    } else {
+      $('addr').removeAttribute('href');
+    }
+  } else {
+    $('addr').style.display = 'none';
+  }
+
+  // Structured data so search engines and maps understand the business.
+  var ld = {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": (C.nameEn || '') + (C.nameAr ? ' — ' + C.nameAr : ''),
+    "image": location.origin + location.pathname + (C.logo || ''),
+    "telephone": phones,
+    "address": C.address ? {"@type":"PostalAddress","streetAddress":C.address,"addressCountry":"EG"} : undefined,
+    "sameAs": (C.links || []).map(function(l){ return l.url; })
+  };
+  var s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.textContent = JSON.stringify(ld);
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
